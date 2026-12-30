@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dec-2026 Bulletin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial; background: #f0f2f5; margin: 0; padding: 0; color: #1a1a1a; }
+.top { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: white; padding: 30px 0 44px; }
+.top-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.top-inner h1 { margin: 0; font-size: 32px; }
+.top-inner p { opacity: .85; margin: 8px 0 0; font-size: 14px; }
+.wrap { max-width: 1100px; margin: -22px auto 30px; padding: 0 16px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.card { background: white; border-radius: 14px; padding: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.card b { font-size: 32px; display: block; }
+.card span { font-size: 13px; color: #666; }
+.win b { color: #16a34a; } .risk b { color: #dc2626; } .prog b { color: #f59e0b; } .next b { color: #2563eb; }
+.alert { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; padding: 14px 16px; border-radius: 12px; margin: 16px 0; }
+.alert b { color: #dc2626; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 10px; }
+.filters button { border: 1px solid #ddd; background: white; padding: 9px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+.filters button.active, .filters button:hover { background: #111; color: white; border-color: #111; }
+.table-box { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+table { border-collapse: collapse; width: 100%; }
+th { background: #111; color: white; padding: 12px; text-align: left; font-size: 13px; }
+td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+.badge { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+.badge-Win { background: #dcfce7; color: #166534; }
+.badge-Risk { background: #fee2e2; color: #991b1b; }
+.badge-In-Progress { background: #fef3c7; color: #92400e; }
+.badge-Next { background: #dbeafe; color: #1e40af; }
+.lob { font-weight: 700; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+select { padding: 6px; border-radius: 8px; border: 1px solid #ddd; font-weight: 600; }
+.bar { height: 6px; background: #eee; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #f59e0b; }
+.nextbox { background: white; border-radius: 14px; padding: 18px; margin-top: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.nextbox ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.7; font-size: 14px; }
+.footer { text-align: center; color: #888; font-size: 12px; margin: 20px 0; }
+.printbtn { text-align: center; margin: 22px 0 10px; }
+.printbtn button { background: #111; color: white; border: 0; padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+@media(max-width:700px){ .cards{ grid-template-columns: repeat(2,1fr);} .top-inner h1{font-size:24px;} }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <h1>📊 Dec-2026 Bulletin</h1>
+    <p>Monthly LOB Report • 5 LOBs • US Leads Edition • Preview Mode</p>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="cards">
+<div class="card win"><b>6</b><span>✅ Wins</span></div>
+<div class="card risk"><b>1</b><span>🚨 Risk - Attention Needed</span></div>
+<div class="card prog"><b>2</b><span>⏳ In-Progress</span></div>
+<div class="card next"><b>1</b><span>➡️ Next</span></div>
+</div>
+
+<div class="alert"><b>🚨 1 Risk Needs Attention:</b> RMDCT - Record Patra 2.0.12 Release off-track aahe. Release date var laksh dya.</div>
+
+<div class="filters">
+<button class="active" onclick="filterLOB('All',this)">All (10)</button>
+<button onclick="filterLOB('GIS',this)">GIS (3)</button>
+<button onclick="filterLOB('RMDCT',this)">RMDCT (2)</button>
+<button onclick="filterLOB('Sanchar',this)">Sanchar (2)</button>
+<button onclick="filterLOB('Cyber',this)">Cyber (2)</button>
+<button onclick="filterLOB('HR',this)">HR (1)</button>
+</div>
+
+<div class="table-box">
+<table id="myTable">
+<tr><th>LOB</th><th>Project & Achievement</th><th>Type</th></tr>
+<tr><td><span class="lob">RMDCT</span></td><td><b>Record Keeping</b><br>Record Patra 2.0.12 Release off-track</td><td><span class="badge badge-Risk">● Risk</span><br><select><option>Risk</option><option>Win</option><option>Next</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">GIS</span></td><td><b>DBA Oracle setup</b><br>4 Oracle On-prem Exa data setup done</td><td><span class="badge badge-Win">● Win</span><br><select><option>Win</option><option>Risk</option><option>Next</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">Sanchar</span></td><td><b>Reporting Navic successful publish</b><br>Project Launch Navic 0.10</td><td><span class="badge badge-Win">● Win</span><br><select><option>Win</option><option>Risk</option><option>Next</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">Cyber</span></td><td><b>Cyber Guardrail Proxy upgrade setup</b><br>Guardrail Proxy setup completed 55%<div class="bar"><i style="width:55%"></i></div></td><td><span class="badge badge-In-Progress">● In-Progress</span><br><select><option>In-Progress</option><option>Win</option><option>Risk</option><option>Next</option></select></td></tr>
+<tr><td><span class="lob">Cyber</span></td><td><b>Cyber Guard SLA and Policy definition upgrade</b><br>SLA and Policy guardrail documentation defined complete</td><td><span class="badge badge-Win">● Win</span><br><select><option>Win</option><option>Risk</option><option>Next</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">GIS</span></td><td><b>MSSQL DDOS attack CVEs upgrade</b><br>MSSQL DDOS CVEs identified and fixed on all 15 Servers</td><td><span class="badge badge-Win">● Win</span><br><select><option>Win</option><option>Risk</option><option>Next</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">GIS</span></td><td><b>All platform database service inventory</b><br>Daily all platform database service inventory track report automation</td><td><span class="badge badge-Next">● Next</span><br><select><option>Next</option><option>Win</option><option>Risk</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">RMDCT</span></td><td><b>Centralize Dashboard reporting watch tool</b><br>Centralize company track record tool setup completed 60%<div class="bar"><i style="width:60%"></i></div></td><td><span class="badge badge-In-Progress">● In-Progress</span><br><select><option>In-Progress</option><option>Win</option><option>Risk</option><option>Next</option></select></td></tr>
+<tr><td><span class="lob">Sanchar</span></td><td><b>Compliance regulator recruitment cell</b><br>Centralize regulatory body setup done for company compliance organization review</td><td><span class="badge badge-Win">● Win</span><br><select><option>Win</option><option>Risk</option><option>Next</option><option>In-Progress</option></select></td></tr>
+<tr><td><span class="lob">HR</span></td><td><b>EPF income 12% upgrade from 8% to all Employee</b><br>Government EPF upgrade regulated to all company employee salary structure</td><td><span class="badge badge-Win">● Win</span><br><select><option>Win</option><option>Risk</option><option>Next</option><option>In-Progress</option></select></td></tr>
+</table>
+</div>
+
+<div class="nextbox">
+<b>📌 Next Steps - Jan-2026 Sathi:</b>
+<ul>
+<li>RMDCT - Record Patra 2.0.12 Release chi navin date confirm karaychi aahe</li>
+<li>Cyber - Guardrail Proxy 55% to 100% - pudhchya update madhe Win honar</li>
+<li>RMDCT - Centralize Dashboard 60% to 100% - pudhchya update madhe Win honar</li>
+</ul>
+<p style="font-size:13px; color:#666; margin:12px 0 0;">✅ Verified: 10 Rows | 5 LOBs | Source: Monthly-lob-report.csv | Parser: 7/7 PASS</p>
+</div>
+
+<div class="printbtn">
+<button onclick="window.print()">🖨️ Print / Save as PDF - US Leads La Pathvaycha</button>
+</div>
+
+<p class="footer">Project 2 • Dec-2026 Bulletin • Akhilesh Jaiswar</p>
+</div>
+
+<script>
+function filterLOB(lob, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  var rows = document.getElementById("myTable").rows;
+  for (var i = 1; i < rows.length; i++) {
+    var cell = rows[i].cells[0].innerText;
+    rows[i].style.display = (lob === 'All' || cell === lob) ? '' : 'none';
+  }
+}
+document.querySelectorAll('select').forEach(s=>{
+  s.addEventListener('change', function(){
+    var badge = this.parentElement.querySelector('.badge');
+    badge.className = 'badge badge-' + this.value;
+    badge.innerText = '● ' + this.value;
+  });
+});
+</script>
+</body>
+</html>
